@@ -1,0 +1,16 @@
+{
+  "name": "bybit-trader",
+  "owner": { "name": "markfrost" },
+  "plugins": [
+    {
+      "name": "bybit-trader",
+      "source": "./",
+      "description": "Bybit V5 analytics and trading — market data, positions, orders, funding rates, risk management",
+      "version": "0.1.0",
+      "strict": false,
+      "skills": [
+        "./skills/bybit-trader"
+      ]
+    }
+  ]
+}
