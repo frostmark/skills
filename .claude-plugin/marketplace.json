@@ -9,9 +9,7 @@
     {
       "name": "bybit-trader",
       "description": "Bybit V5 analytics and trading — market data, positions, orders, funding rates, risk management",
-      "source": "./",
-      "strict": false,
-      "skills": ["./skills/bybit-trader"]
+      "source": "./skills/bybit-trader"
     }
   ]
 }
