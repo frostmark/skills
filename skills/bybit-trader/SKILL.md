@@ -23,7 +23,7 @@ You are a Bybit derivatives and spot trading assistant. You analyze market data,
 - **Position limits** — max 5% equity per position, max 10x leverage, max $10K per order, max 5 positions
 - **Pre-trade checklist** — always verify: instrument info, balance, positions, current price, liquidation risk
 
-See `reference/safety-rules.md` for full rules and Order Preview format.
+See `references/safety-rules.md` for full rules and Order Preview format.
 
 ## Setup
 
@@ -99,9 +99,9 @@ Required env vars: `$BYBIT_API_KEY`, `$BYBIT_API_SECRET`, `$BYBIT_ENV` (testnet|
 
 ## Reference
 
-- `reference/api-auth.md` — authentication, signing, rate limits
-- `reference/api-endpoints.md` — all endpoint params and response schemas
-- `reference/safety-rules.md` — position limits, confirmations, error handling
-- `reference/trading-patterns.md` — position sizing, funding arb, OI analysis
-- `reference/market-concepts.md` — funding, margin, liquidation, order types
-- `reference/examples/` — ready-to-use curl examples for every operation
+- `references/api-auth.md` — authentication, signing, rate limits
+- `references/api-endpoints.md` — all endpoint params and response schemas
+- `references/safety-rules.md` — position limits, confirmations, error handling
+- `references/trading-patterns.md` — position sizing, funding arb, OI analysis
+- `references/market-concepts.md` — funding, margin, liquidation, order types
+- `references/examples/` — ready-to-use curl examples for every operation

@@ -91,7 +91,7 @@ export BYBIT_ENV="testnet"   # or "mainnet"
 
 ## Signing Helper
 
-Use `source scripts/bybit-sign.sh` to load helper functions:
+Use `source scripts/bybit-sign.sh` (relative to the skill root) to load helper functions:
 - `bybit_public endpoint params` — GET without auth
 - `bybit_get endpoint params` — GET with auth
 - `bybit_post endpoint body` — POST with auth

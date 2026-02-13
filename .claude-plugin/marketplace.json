@@ -1,16 +1,17 @@
 {
-  "name": "bybit-trader",
+  "name": "skills",
   "owner": { "name": "frostmark" },
+  "metadata": {
+    "description": "Claude Code skills by frostmark",
+    "version": "1.0.0"
+  },
   "plugins": [
     {
       "name": "bybit-trader",
-      "source": "./",
       "description": "Bybit V5 analytics and trading — market data, positions, orders, funding rates, risk management",
-      "version": "0.1.0",
+      "source": "./",
       "strict": false,
-      "skills": [
-        "./skills/bybit-trader"
-      ]
+      "skills": ["./skills/bybit-trader"]
     }
   ]
 }
