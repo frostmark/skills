@@ -11,6 +11,8 @@
 #   bybit_public  endpoint params   — GET without auth (market data)
 #   bybit_get     endpoint params   — GET with auth
 #   bybit_post    endpoint body     — POST with auth
+#
+# Dependencies: curl, openssl
 
 set -euo pipefail
 
@@ -23,7 +25,17 @@ _bybit_base_url() {
 }
 
 _bybit_timestamp() {
-  python3 -c 'import time; print(int(time.time() * 1000))'
+  # Try python3 first (most accurate), fall back to perl, then date
+  if command -v python3 &>/dev/null; then
+    python3 -c 'import time; print(int(time.time() * 1000))'
+  elif command -v perl &>/dev/null; then
+    perl -MTime::HiRes -e 'printf "%d\n", Time::HiRes::time()*1000'
+  elif [[ "$(uname)" == "Darwin" ]]; then
+    # macOS date doesn't support %N, use seconds * 1000
+    echo "$(( $(date +%s) * 1000 ))"
+  else
+    date +%s%3N
+  fi
 }
 
 _bybit_sign() {
@@ -50,7 +62,7 @@ bybit_public() {
     url="${url}?${params}"
   fi
 
-  curl -s -X GET "$url" \
+  curl -s --connect-timeout 10 --max-time 30 -X GET "$url" \
     -H "Content-Type: application/json"
 }
 
@@ -76,7 +88,7 @@ bybit_get() {
     url="${url}?${params}"
   fi
 
-  curl -s -X GET "$url" \
+  curl -s --connect-timeout 10 --max-time 30 -X GET "$url" \
     -H "Content-Type: application/json" \
     -H "X-BAPI-API-KEY: ${api_key}" \
     -H "X-BAPI-TIMESTAMP: ${timestamp}" \
@@ -103,7 +115,7 @@ bybit_post() {
 
   local url="${base_url}${endpoint}"
 
-  curl -s -X POST "$url" \
+  curl -s --connect-timeout 10 --max-time 30 -X POST "$url" \
     -H "Content-Type: application/json" \
     -H "X-BAPI-API-KEY: ${api_key}" \
     -H "X-BAPI-TIMESTAMP: ${timestamp}" \

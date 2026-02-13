@@ -13,13 +13,28 @@ Claude Code skill for Bybit V5 analytics and trading — market data, positions,
 ## Install
 
 ```bash
-claude skill install markfrost/bybit-trader
+claude skill install frostmark/bybit-trader
 ```
+
+## Requirements
+
+- **curl** — HTTP requests
+- **openssl** — HMAC-SHA256 signing
+- **python3**, **perl**, or GNU **date** — millisecond timestamps (at least one; checked in this order)
+
+All three are pre-installed on macOS and most Linux distributions.
 
 ## Setup
 
 1. Create API keys on [Bybit Testnet](https://testnet.bybit.com) (API Management → Create New Key)
-2. Add to your shell profile (`~/.zshrc` or `~/.bashrc`):
+2. Copy the example env file and fill in your credentials:
+
+```bash
+cp .env.example .env
+# Edit .env with your API key and secret
+```
+
+Or add to your shell profile (`~/.zshrc` or `~/.bashrc`):
 
 ```bash
 export BYBIT_API_KEY="your-api-key"

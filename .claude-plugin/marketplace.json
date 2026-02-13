@@ -1,6 +1,6 @@
 {
   "name": "bybit-trader",
-  "owner": { "name": "markfrost" },
+  "owner": { "name": "frostmark" },
   "plugins": [
     {
       "name": "bybit-trader",

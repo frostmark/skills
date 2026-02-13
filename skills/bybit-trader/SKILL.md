@@ -29,7 +29,12 @@ See `reference/safety-rules.md` for full rules and Order Preview format.
 
 Source the signing helper before making API calls:
 ```bash
-source ~/bybit-trader/skills/bybit-trader/scripts/bybit-sign.sh
+source "$(dirname "${BASH_SOURCE[0]:-$0}")/scripts/bybit-sign.sh"
+```
+
+If invoked from a different directory, use the absolute skill path:
+```bash
+source /path/to/bybit-trader/skills/bybit-trader/scripts/bybit-sign.sh
 ```
 
 Required env vars: `$BYBIT_API_KEY`, `$BYBIT_API_SECRET`, `$BYBIT_ENV` (testnet|mainnet).
